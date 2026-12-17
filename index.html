@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Example CV | Fictional scholarship applicant</title>
+<meta name="claude:search" content="A fictional example CV for a university scholarship applicant, with a mathematics theme. All details are invented. It includes a clickable number grid showing divisors and multiples.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfcff;--ink:#14213d;--soft:#4c5874;--line:#d5dcf0;--hero:#1b2f8a;--mark:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1527;--ink:#e9edfb;--soft:#aab4d2;--line:#2b3558;--hero:#1a2870;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1527;--ink:#e9edfb;--soft:#aab4d2;--line:#2b3558;--hero:#1a2870;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1000px;margin:auto;padding:0 24px}
+header{color:#fff;padding:56px 0;background:var(--hero) linear-gradient(#ffffff14 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(5rem,17vw,10rem);font-weight:800;letter-spacing:-.04em}
+header p{margin:8px 0 0;max-width:24ch;font-size:1.35rem}
+.grid{display:grid;grid-template-columns:repeat(6,44px);gap:6px}
+.grid button{height:44px;border:1px solid #ffffff55;border-radius:6px;background:none;color:#fff;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.grid button.on{background:var(--mark);border-color:var(--mark);color:#14213d}
+.grid button.sel{outline:3px solid #fff}
+output{display:block;margin-top:10px;font-size:.95rem;max-width:300px;min-height:3em}
+section{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.5rem}
+h3{font-size:1.15rem}
+section p,ul{margin:0 0 14px;max-width:65ch}
+ul{padding-left:20px}
+.soft{color:var(--soft)}
+.fill{background:#ffd23f38;border-bottom:2px dashed var(--mark)}
+@media(max-width:640px){section{grid-template-columns:1fr;gap:12px}}
+@media print{header{padding:20px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.play{display:none}section{padding:16px 0}}
+</style>
+</head>
+<body>
+<div style="background:#ffd23f;color:#14213d;text-align:center;padding:10px;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact">Fictional example. Every detail is invented. Do not submit.</div>
+<header><div class="wrap">
+  <div><h1>Sam</h1><p>Fictional student applying to study mathematics.</p></div>
+  <div class="play"><div class="grid" id="g"></div><output id="o" aria-live="polite"></output></div>
+</div></header>
+<main class="wrap">
+<section><h2>Profile</h2><div><p>Aspiring mathematician who wants to study mathematics and computer science at Harvard College and make good maths teaching free in French and Arabic.</p></div></section>
+<section><h2>Education</h2><div><h3>Scientific baccalaureate, mathematics track</h3><p class="soft">Example High School, 2024–2027</p><p>Average 19.2/20, ranked 1st of 210 students.</p></div></section>
+<section><h2>Awards</h2><div><ul><li>Gold medal, Example Regional Maths Olympiad, 2026</li><li>First prize, Example Youth Science Fair, 2025</li></ul></div></section>
+<section><h2>Research and projects</h2><div><h3>Patterns in prime gaps</h3><p>Wrote a Python program to study gaps between primes up to 10 million, and a 12-page report on the results.</p><h3>Free maths lessons</h3><p>Built an online library of 60 solved exercises used by 400 students.</p></div></section>
+<section><h2>Leadership</h2><div><p>Founded a school maths club with 35 members and tutored 20 younger students weekly.</p></div></section>
+<section><h2>Skills</h2><div><ul><li>Number theory, combinatorics and proof writing</li><li>Python and LaTeX</li><li>Arabic (native), French (fluent), English (C1)</li></ul></div></section>
+</main>
+<script>
+const g=document.getElementById('g'),o=document.getElementById('o');
+function pick(n){
+  [...g.children].forEach((b,i)=>{const k=i+1;b.classList.toggle('on',n%k===0||k%n===0);b.classList.toggle('sel',k===n)});
+  const d=[];for(let k=1;k<=n;k++)if(n%k===0)d.push(k);
+  o.textContent='Divisors of '+n+': '+d.join(', ')+(d.length===2?'. It’s prime.':'.');
+}
+for(let n=1;n<=36;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(n);g.appendChild(b)}
+pick(12);
+</script>
+</body>
+</html>
